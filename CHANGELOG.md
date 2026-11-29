@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.2 - unreleased
+- 18 more host code pages, generated from IBM's published mapping tables: 290, 833, 836, 838, 1027, 1112, 1122, 1123, 1130, 1132, 1154 to 1158, 1160, 1164 and 28709. A byte a page does not assign shows as the hollow box. Pages 290, 833, 836 and 1027 send their keyboard type and character set to the host (KAB, KOB, RCB, JPB); IBM's keyboard table lists none for the others, so the host uses its system values.
+
 ## 0.2.1 - 2026-11-22
 - Agent sign-on results: `connect` says `signed_on: true` only when the host accepted the sign-on. A refused sign-on is an error with the host's message, the connection is closed, and the server does not try that password again for that user and host until the site's password changes or the server restarts (every refused attempt counts toward disabling the profile). Too many sessions for the user (CPF1220) is its own error.
 - Agent sessions end cleanly: when the MCP server exits (the agent's client closed), it types SIGNOFF in every session that shows a command line, so the host does not keep the job; every session gets a disconnect line in the audit log, also one it could not sign off. Closed sessions leave the session list a minute after they closed.

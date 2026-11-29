@@ -122,6 +122,12 @@ func TestHostNLS(t *testing.T) {
 		{1140, "", hostNLS{"695", "USE"}, true},
 		{1148, "", hostNLS{"695", "INB"}, true},
 		{500, " agb ", hostNLS{"697", "AGB"}, true},
+		{290, "", hostNLS{"332", "KAB"}, true},
+		{833, "", hostNLS{"1173", "KOB"}, true},
+		{836, "", hostNLS{"1174", "RCB"}, true},
+		{838, "", hostNLS{"1176", "THB"}, true},
+		{1027, "", hostNLS{"1172", "JPB"}, true},
+		{1160, "", hostNLS{}, false}, // not in IBM's keyboard table
 		{12345, "", hostNLS{}, false},
 		{12345, "AGB", hostNLS{}, false},
 	}

@@ -1,6 +1,10 @@
 // Package ebcdic converts between IBM EBCDIC single-byte code pages and Unicode, with the
 // same rules the tn5250-terminal engine uses: nulls and the attribute range decode to a
 // space, control bytes to a hollow box, unmapped characters encode to X'6F' ('?').
+//
+// tables.go holds the pages the terminal engine came with; tables_ucm.go the pages that
+// gen_ucm.go writes from IBM's mapping tables (see there). A byte a page does not assign
+// decodes to the hollow box too.
 package ebcdic
 
 import (
@@ -38,9 +42,16 @@ func Get(ccsid int) (*CodePage, error) {
 		return nil, fmt.Errorf("unsupported code page %d", ccsid)
 	}
 	cp := &CodePage{CCSID: ccsid, decode: t, encode: make(map[rune]byte, 256)}
+	// A byte that is only a second place of a character is never what the character encodes to.
+	var second [256]bool
+	for _, b := range ucmDecodeOnly[ccsid] {
+		second[b] = true
+	}
 	// Iterate downward so that lower byte values win when a character maps twice.
 	for b := 255; b >= 0; b-- {
-		cp.encode[t[b]] = byte(b)
+		if !second[b] {
+			cp.encode[t[b]] = byte(b)
+		}
 	}
 	cache[ccsid] = cp
 	return cp, nil
